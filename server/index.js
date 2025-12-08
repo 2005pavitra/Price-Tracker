@@ -36,16 +36,19 @@ const scrapeAmazon = async (url) => {
             '#apex_desktop .a-price-whole',
             '#priceblock_ourprice',
             '#priceblock_dealprice',
-            '.a-price.a-text-price.a-size-medium .a-offscreen',
-            '.a-price-whole' // Fallback
+            '.a-price.a-text-price.a-size-medium .a-offscreen'
         ];
 
         let price = null;
         for (const selector of selectors) {
             const element = $(selector).first();
             if (element.length) {
-                price = extractPrice(element.text());
-                if (price) break;
+                const text = element.text();
+                price = extractPrice(text);
+                if (price) {
+                    console.log(`Found price ${price} using selector: ${selector}`);
+                    break;
+                }
             }
         }
 
