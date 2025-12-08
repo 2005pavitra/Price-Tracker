@@ -29,11 +29,15 @@ const scrapeAmazon = async (url) => {
         const $ = cheerio.load(data);
 
         // Common Amazon price selectors
+        // Common Amazon price selectors (ordered by specificity)
         const selectors = [
-            '.a-price-whole',
+            '#corePriceDisplay_desktop_feature_div .a-price-whole',
+            '#corePrice_feature_div .a-price-whole',
+            '#apex_desktop .a-price-whole',
             '#priceblock_ourprice',
             '#priceblock_dealprice',
-            '.a-price .a-offscreen'
+            '.a-price.a-text-price.a-size-medium .a-offscreen',
+            '.a-price-whole' // Fallback
         ];
 
         let price = null;
